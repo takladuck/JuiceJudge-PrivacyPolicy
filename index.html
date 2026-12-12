@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>App Privacy Policies</title>
-  <meta name="description" content="Official privacy policies and data transparency documentation for published mobile applications." />
+  <title>JuiceJudge — Privacy Policy</title>
+  <meta name="description" content="Official Privacy Policy for JuiceJudge (com.juicejudge.app), covering on-device battery data, local preferences, Google AdMob advertising, UMP consent, and global privacy rights." />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
@@ -13,63 +13,230 @@
       <div class="brand-group">
         <div class="icon-tile" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3zm-1 14.5l-3.5-3.5 1.41-1.41L11 13.67l4.59-4.59L17 10.5l-6 6z"/>
+            <path d="M15.67 4H14V2h-4v2H8.33C7.6 4 7 4.6 7 5.33v15.33C7 21.4 7.6 22 8.33 22h7.33c.74 0 1.34-.6 1.34-1.33V5.33C17 4.6 16.4 4 15.67 4zM13 18h-2v-2h2v2zm0-4h-2V9h2v5z"/>
           </svg>
         </div>
         <div>
-          <h1 class="page-title">Privacy Policies</h1>
-          <p class="page-subtitle">Transparent data practices for our Android apps</p>
+          <h1 class="page-title">JuiceJudge Privacy Policy</h1>
+          <p class="page-subtitle">Package: <code>com.juicejudge.app</code> &bull; Effective Date: <span class="tabular-nums">December 12, 2026</span></p>
         </div>
       </div>
-      <span class="chip chip-active">GitHub Pages Hub</span>
+      <span class="chip chip-active">Official Policy</span>
     </header>
 
     <div class="stack">
+      <!-- Plain-English Summary -->
       <section class="card">
-        <span class="kicker">Published Apps</span>
-        <h2>Select an Application</h2>
-        <p class="muted">Each app listed below maintains its own dedicated, publicly accessible privacy policy URL suitable for Google Play Store listings and in-app links.</p>
+        <span class="kicker">At a Glance</span>
+        <h2>Privacy Summary</h2>
+        <p>
+          <strong>JuiceJudge</strong> is designed with a local-first architecture. All battery monitoring, mascot rendering, one-liner selection, capacity calibration, and home-screen widget updates happen <strong>directly on your device</strong>. We do not operate our own backend servers, we do not require user accounts, and we do not sell your personal information.
+        </p>
 
-        <div class="row-list" style="margin-top: 16px;">
-          <a class="list-row" href="./juicejudge/">
-            <div>
-              <p class="list-row-title">JuiceJudge</p>
-              <p class="list-row-desc">Battery mascot, daily one-liners, home screen widget &amp; AdMob consent disclosures</p>
-            </div>
-            <span class="chip chip-active">View Policy &rarr;</span>
-          </a>
+        <div class="grid-3" style="margin-top: 16px;">
+          <div class="sub-tile accent">
+            <div class="sub-tile-label">Developer Servers</div>
+            <div class="sub-tile-value">None (0 data uploaded)</div>
+          </div>
+          <div class="sub-tile">
+            <div class="sub-tile-label">Advertising SDK</div>
+            <div class="sub-tile-value">Google AdMob + UMP</div>
+          </div>
+          <div class="sub-tile info">
+            <div class="sub-tile-label">Contact</div>
+            <div class="sub-tile-value">support@juicejudge.app</div>
+          </div>
+        </div>
 
-          <!--
-            To add more apps to this same GitHub Pages repository:
-            1. Create a folder: docs/your-app-slug/index.html
-            2. Link ../styles.css in the new HTML file
-            3. Add another <a class="list-row" href="./your-app-slug/"> block here
-          -->
+        <nav class="toc" aria-label="Quick sections">
+          <a class="chip chip-active" href="#data-collected">1. Data &amp; Storage</a>
+          <a class="chip" href="#permissions">2. Permissions</a>
+          <a class="chip" href="#advertising">3. Ads &amp; Consent</a>
+          <a class="chip" href="#sharing">4. Sharing &amp; Backups</a>
+          <a class="chip" href="#rights">5. Your Rights</a>
+          <a class="chip" href="#children">6. Children</a>
+          <a class="chip" href="#retention">7. Retention &amp; Deletion</a>
+          <a class="chip" href="#contact">8. Contact</a>
+        </nav>
+      </section>
+
+      <!-- 1. Data Collected & Local Processing -->
+      <section class="card" id="data-collected">
+        <span class="kicker">Section 1</span>
+        <h2>Information We Access &amp; How It Is Used</h2>
+
+        <h3>1.1 On-Device Battery &amp; Hardware Telemetry</h3>
+        <p>
+          To power core app features, JuiceJudge reads standard Android system battery broadcasts and <code>BatteryManager</code> properties locally on your device, including:
+        </p>
+        <ul class="clean-list">
+          <li>Battery percentage, charging status, and power source (AC, USB, or wireless).</li>
+          <li>Battery health status, temperature, voltage, instantaneous/average electric current, charge counter, and estimated/design capacity.</li>
+        </ul>
+        <p class="muted">
+          <strong>Processing location:</strong> Computed solely in memory and local preferences to render the mascot, advanced metrics screen, and Glance home-screen widget. We never transmit your battery telemetry to any server.
+        </p>
+
+        <h3>1.2 Local Preferences &amp; Optional Display Name</h3>
+        <p>
+          JuiceJudge stores small configuration values locally on your device using Android Jetpack DataStore (<code>juice_judge_prefs</code>) and widget state preferences:
+        </p>
+        <ul class="clean-list">
+          <li><strong>Optional Display Name:</strong> If you choose to enter a name (or nickname) for your shareable battery card header (e.g., <em>"Alex's battery percentage"</em>), it is stored only on your device. You may leave it blank or change it at any time.</li>
+          <li><strong>App &amp; Widget Settings:</strong> Theme preference (light/dark), active quote cycle index, battery calibration history, and widget style choices.</li>
+        </ul>
+
+        <h3>1.3 Shareable Roast Cards</h3>
+        <p>
+          When you tap <strong>Share</strong>, JuiceJudge generates a PNG card image temporarily in app-private cache and hands it to Android's system Share Sheet via <code>FileProvider</code>. Nothing is shared or uploaded automatically unless you explicitly select a destination app.
+        </p>
+      </section>
+
+      <!-- 2. Permissions -->
+      <section class="card" id="permissions">
+        <span class="kicker">Section 2</span>
+        <h2>Android Permissions &amp; Google Play Data Safety</h2>
+        <p>JuiceJudge requests only minimal network permissions required to display ads, manage consent, and open external policy links:</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Permission / API</th>
+                <th>Purpose</th>
+                <th>Collected by Developer?</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>INTERNET</code></td>
+                <td>Loads Google AdMob banner ads, fetches UMP consent configuration, and opens external links (like this Privacy Policy) in your browser.</td>
+                <td>No (used by Google SDKs &amp; browser links only)</td>
+              </tr>
+              <tr>
+                <td><code>ACCESS_NETWORK_STATE</code></td>
+                <td>Checks network availability before requesting ads or consent updates.</td>
+                <td>No</td>
+              </tr>
+              <tr>
+                <td><code>BatteryManager</code> / System Broadcasts</td>
+                <td>Reads live battery level, charging state, and health metrics on-device for the app and widget.</td>
+                <td>No (stays strictly on-device)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="muted" style="margin-top: 12px;">
+          JuiceJudge does <strong>not</strong> request access to precise location (GPS), camera, microphone, contacts, call logs, SMS, photos/media, or account credentials.
+        </p>
+
+        <h3>Google Play Data Safety Alignment (Third-Party SDK)</h3>
+        <p>
+          While JuiceJudge's developer does not collect or store personal data on external servers, the integrated <strong>Google Mobile Ads (AdMob)</strong> and <strong>User Messaging Platform (UMP)</strong> SDKs may automatically collect and transmit the following categories of data to Google for ad delivery, analytics, and fraud prevention:
+        </p>
+        <ul class="clean-list">
+          <li><strong>Device or other IDs:</strong> Android Advertising ID (AAID) and app-set/ad-tech identifiers (subject to your consent and OS ad settings).</li>
+          <li><strong>Approximate Location:</strong> General region/country inferred from your IP address by Google's ad servers.</li>
+          <li><strong>App Activity / Interactions:</strong> Ad impressions, clicks, and basic SDK interaction events.</li>
+          <li><strong>Diagnostics:</strong> SDK crash logs and performance telemetry.</li>
+        </ul>
+      </section>
+
+      <!-- 3. Advertising & Consent Management -->
+      <section class="card" id="advertising">
+        <span class="kicker">Section 3</span>
+        <h2>Advertising &amp; Consent Management (Google AdMob &amp; UMP)</h2>
+        <p>
+          JuiceJudge displays banner advertisements powered by <strong>Google AdMob</strong>. Before requesting ads in regions where consent or privacy notices are legally required (such as the European Economic Area, United Kingdom, Switzerland, and applicable U.S. states), JuiceJudge uses <strong>Google's User Messaging Platform (UMP)</strong> to present a consent form.
+        </p>
+        <ul class="clean-list">
+          <li><strong>Personalized vs. Non-Personalized Ads:</strong> Depending on your consent choices and device settings, Google may serve personalized ads (using identifiers/cookies) or non-personalized ads (contextual ads that still use limited technical signals for frequency capping and invalid-traffic/fraud protection).</li>
+          <li><strong>Change Preferences Anytime:</strong> Inside JuiceJudge, open the <strong>Info (&ldquo;i&rdquo;)</strong> sheet and tap <strong>Ad Privacy Preferences</strong> to review or withdraw your consent at any time where applicable.</li>
+          <li><strong>OS-Level Opt-Out:</strong> You can also reset or delete your Advertising ID in Android via <em>Settings &rarr; Google &rarr; Ads</em> (or <em>Settings &rarr; Privacy &rarr; Ads</em>).</li>
+        </ul>
+        <p>
+          For details on how Google processes data in advertising products, please review:
+        </p>
+        <div class="btn-row">
+          <a class="btn-secondary" href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy &nearr;</a>
+          <a class="btn-secondary" href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">How Google Uses Ad Data &nearr;</a>
         </div>
       </section>
 
-      <section class="card">
-        <span class="kicker">Standards</span>
-        <h2>Our Privacy Commitments</h2>
-        <div class="grid-3" style="margin-top: 8px;">
-          <div class="sub-tile accent">
-            <div class="sub-tile-label">On-Device First</div>
-            <div class="sub-tile-value">No proprietary servers</div>
-          </div>
-          <div class="sub-tile">
-            <div class="sub-tile-label">Consent Controls</div>
-            <div class="sub-tile-value">Google UMP integrated</div>
-          </div>
-          <div class="sub-tile info">
-            <div class="sub-tile-label">Global Compliance</div>
-            <div class="sub-tile-value">Play, GDPR, CCPA &amp; COPPA</div>
-          </div>
+      <!-- 4. Data Sharing, Transfers & Backups -->
+      <section class="card" id="sharing">
+        <span class="kicker">Section 4</span>
+        <h2>Data Sharing, Transfers &amp; Device Backups</h2>
+        <ul class="clean-list">
+          <li><strong>No Sale of Data:</strong> We do not sell, rent, or trade your personal data to third parties.</li>
+          <li><strong>Third-Party Ad Partners:</strong> Data collected by Google Mobile Ads SDK is governed by Google's policies and any certified ad-technology providers you consent to through the UMP dialog.</li>
+          <li><strong>Android Auto Backup:</strong> JuiceJudge enables standard Android app backup (<code>android:allowBackup="true"</code>). If you enable device backup in your Android OS settings, Android may back up your local preferences (such as theme choice and optional display name) to your personal Google Drive backup under Google's encryption and account controls.</li>
+          <li><strong>International Transfers:</strong> Because JuiceJudge operates no developer servers, we do not transfer your data across borders. Google's ad infrastructure may process technical/ad signals globally in accordance with Google's Standard Contractual Clauses and applicable data transfer frameworks.</li>
+          <li><strong>Legal Compliance:</strong> If required by valid law or legal process, we may disclose information strictly to the extent legally obligated—though we hold no user account or server-side personal data.</li>
+        </ul>
+      </section>
+
+      <!-- 5. Regional Privacy Rights -->
+      <section class="card" id="rights">
+        <span class="kicker">Section 5</span>
+        <h2>Your Global Privacy Rights</h2>
+
+        <h3>5.1 EEA, United Kingdom &amp; Switzerland (GDPR / UK GDPR / FADP)</h3>
+        <p>
+          Where applicable, legal bases for processing include <strong>Consent</strong> (Art. 6(1)(a) GDPR, for personalized advertising and ad identifiers via UMP), <strong>Contractual / App Functionality</strong> (Art. 6(1)(b), for local on-device features you initiate), and <strong>Legitimate Interests</strong> (Art. 6(1)(f), for security, fraud prevention, and non-personalized ad delivery where permitted). You have the right to access, rectify, erase, restrict, object to processing, request portability, withdraw consent at any time without affecting prior lawful processing, and lodge a complaint with your local data protection authority.
+        </p>
+
+        <h3>5.2 California &amp; U.S. State Privacy Laws (CCPA / CPRA / CalOPPA)</h3>
+        <p>
+          JuiceJudge does not "sell" personal information for money. Under California law, third-party ad tech identifiers used for cross-context behavioral advertising may constitute "sharing." You can opt out or manage preferences via our in-app <strong>Ad Privacy Preferences</strong> control or your Android Advertising ID settings. You also have the right to know, delete, correct, and not be discriminated against for exercising your privacy rights.
+        </p>
+        <p class="muted">
+          <strong>Do Not Track (CalOPPA):</strong> This static privacy website does not track visitors across third-party websites and sets no tracking cookies.
+        </p>
+
+        <h3>5.3 Brazil (LGPD) &amp; Other Jurisdictions</h3>
+        <p>
+          Residents of Brazil and other regions with data protection laws enjoy equivalent rights to confirmation, access, correction, deletion, and revocation of consent regarding any personal data processed through third-party ad SDKs or direct support emails.
+        </p>
+      </section>
+
+      <!-- 6. Children's Privacy -->
+      <section class="card" id="children">
+        <span class="kicker">Section 6</span>
+        <h2>Children's Privacy (COPPA &amp; Google Play Families)</h2>
+        <p>
+          JuiceJudge is intended for a general audience and is <strong>not directed to children under the age of 13</strong> (or under 16 / the applicable age of digital consent in your jurisdiction). We do not knowingly collect personal information from children. If you are a parent or guardian and believe a child has provided personal information (for example, by emailing support), please contact us at <a href="mailto:support@juicejudge.app">support@juicejudge.app</a> so we can promptly delete it.
+        </p>
+      </section>
+
+      <!-- 7. Retention, Security & Deletion -->
+      <section class="card" id="retention">
+        <span class="kicker">Section 7</span>
+        <h2>Data Retention, Security &amp; How to Delete Your Data</h2>
+        <ul class="clean-list">
+          <li><strong>Local Data Control &amp; Deletion:</strong> All local preferences, display name, and battery calibration records stay inside Android's sandboxed app storage. You can edit or clear your display name in-app, reset calibration in Advanced Details, or permanently delete all local app data at any time via <em>Android Settings &rarr; Apps &rarr; JuiceJudge &rarr; Storage &rarr; Clear data</em> or by uninstalling the app.</li>
+          <li><strong>Support Emails:</strong> If you email <a href="mailto:support@juicejudge.app">support@juicejudge.app</a>, we retain your message and email address only as long as necessary to respond and resolve your request, or as required by law, and you may request deletion at any time.</li>
+          <li><strong>Security:</strong> Network communications with Google's ad and consent services are encrypted in transit using HTTPS/TLS. Locally stored data relies on Android's application sandbox security.</li>
+          <li><strong>Policy Updates:</strong> We may update this Privacy Policy to reflect app updates or legal requirements. Any changes will be posted on this page with an updated Effective Date.</li>
+        </ul>
+      </section>
+
+      <!-- 8. Contact -->
+      <section class="card" id="contact">
+        <span class="kicker">Section 8</span>
+        <h2>Contact &amp; Privacy Requests</h2>
+        <p>
+          If you have any questions about this Privacy Policy, Google Play Data Safety disclosures, or wish to exercise any privacy rights, please contact the JuiceJudge developer directly:
+        </p>
+        <div class="btn-row">
+          <a class="btn-primary" href="mailto:support@juicejudge.app?subject=JuiceJudge%20Privacy%20Inquiry">Email support@juicejudge.app</a>
         </div>
       </section>
     </div>
 
     <footer>
-      Contact for privacy inquiries: <a href="mailto:support@juicejudge.app">support@juicejudge.app</a>
+      &copy; <span class="tabular-nums">2026</span> JuiceJudge &bull; Last updated <span class="tabular-nums">December 12, 2026</span>
     </footer>
   </main>
 </body>
